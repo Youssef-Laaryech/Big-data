@@ -1,0 +1,47 @@
+# =============================================================================
+# .gitignore — TP1 Hadoop
+# =============================================================================
+
+# Fichiers compilés Java
+*.class
+*.jar
+
+# Archives Python
+modules.zip
+__pycache__/
+*.pyc
+*.pyo
+
+# Fichiers LaTeX générés
+*.aux
+*.log
+*.out
+*.toc
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+
+# Données volumineuses (ne pas versionner)
+ml-100k/
+*.data
+
+# Résultats MapReduce
+results/
+results2/
+results3/
+
+# Docker
+.env
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Screenshots (optionnel — décommenter si tu veux les versionner)
+# screenshots/

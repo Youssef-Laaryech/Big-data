@@ -1,0 +1,68 @@
+# =============================================================================
+# docker-compose.yml — Cluster Hadoop simple : 1 Namenode + 1 Datanode
+# Source : https://gitlab.com/dounia.zaidouni/hadoop
+# =============================================================================
+
+services:
+  namenode:
+    image: douniazaidouni/hadoop-namenode:1.0.0
+    container_name: namenode
+    restart: always
+    ports:
+      - "9870:9870"   # Interface web Namenode
+      - "9000:9000"   # Port HDFS RPC
+    volumes:
+      - hadoop_namenode:/hadoop/dfs/name
+    environment:
+      - CLUSTER_NAME=hadoop-cluster
+    env_file:
+      - ./hadoop.env
+
+  datanode:
+    image: douniazaidouni/hadoop-datanode:1.0.0
+    container_name: datanode
+    restart: always
+    volumes:
+      - hadoop_datanode:/hadoop/dfs/data
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+    env_file:
+      - ./hadoop.env
+
+  resourcemanager:
+    image: douniazaidouni/hadoop-resourcemanager:1.0.0
+    container_name: resourcemanager
+    restart: always
+    ports:
+      - "8088:8088"   # Interface web ResourceManager (YARN)
+    environment:
+      SERVICE_PRECONDITION: "namenode:9000 namenode:9870 datanode:9864"
+    env_file:
+      - ./hadoop.env
+
+  nodemanager:
+    image: douniazaidouni/hadoop-nodemanager:1.0.0
+    container_name: nodemanager
+    restart: always
+    environment:
+      SERVICE_PRECONDITION: "namenode:9000 namenode:9870 datanode:9864 resourcemanager:8088"
+    env_file:
+      - ./hadoop.env
+
+  historyserver:
+    image: douniazaidouni/hadoop-historyserver:1.0.0
+    container_name: historyserver
+    restart: always
+    ports:
+      - "8188:8188"   # Interface web History Server
+    environment:
+      SERVICE_PRECONDITION: "namenode:9000 namenode:9870 datanode:9864 resourcemanager:8088"
+    volumes:
+      - hadoop_historyserver:/hadoop/yarn/timeline
+    env_file:
+      - ./hadoop.env
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:
+  hadoop_historyserver:

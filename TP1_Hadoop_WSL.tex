@@ -1,0 +1,892 @@
+\documentclass[12pt,a4paper]{article}
+
+% ============================================================
+%  PACKAGES
+% ============================================================
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{geometry}
+\geometry{top=2.5cm, bottom=2.5cm, left=2.5cm, right=2.5cm}
+
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{hyperref}
+\usepackage{fancyhdr}
+\usepackage{graphicx}
+\usepackage{tcolorbox}
+\usepackage{booktabs}
+\usepackage{amsmath}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+% ============================================================
+%  COULEURS
+% ============================================================
+\definecolor{darkblue}{RGB}{0,70,127}
+\definecolor{lightblue}{RGB}{220,235,250}
+\definecolor{darkgreen}{RGB}{0,120,60}
+\definecolor{lightgreen}{RGB}{220,245,230}
+\definecolor{codebg}{RGB}{30,30,30}
+\definecolor{codetext}{RGB}{220,220,220}
+\definecolor{keyword}{RGB}{86,156,214}
+\definecolor{comment}{RGB}{106,153,85}
+\definecolor{string}{RGB}{206,145,120}
+\definecolor{warnorange}{RGB}{255,140,0}
+\definecolor{warnbg}{RGB}{255,248,220}
+\definecolor{infobg}{RGB}{230,244,255}
+\definecolor{infoborder}{RGB}{0,120,215}
+
+% ============================================================
+%  STYLE LISTINGS (terminal bash)
+% ============================================================
+\lstdefinestyle{bash}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{codetext},
+  keywordstyle=\color{keyword}\bfseries,
+  commentstyle=\color{comment}\itshape,
+  stringstyle=\color{string},
+  breaklines=true,
+  breakatwhitespace=false,
+  showstringspaces=false,
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codebg},
+  xleftmargin=10pt,
+  xrightmargin=10pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  numbers=none,
+  language=bash
+}
+
+\lstdefinestyle{python}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{codetext},
+  keywordstyle=\color{keyword}\bfseries,
+  commentstyle=\color{comment}\itshape,
+  stringstyle=\color{string},
+  breaklines=true,
+  showstringspaces=false,
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codebg},
+  xleftmargin=10pt,
+  xrightmargin=10pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  numbers=left,
+  numberstyle=\tiny\color{gray},
+  language=Python
+}
+
+\lstdefinestyle{xml}{
+  backgroundcolor=\color{codebg},
+  basicstyle=\ttfamily\small\color{codetext},
+  keywordstyle=\color{keyword},
+  commentstyle=\color{comment}\itshape,
+  stringstyle=\color{string},
+  breaklines=true,
+  showstringspaces=false,
+  frame=single,
+  framerule=0pt,
+  rulecolor=\color{codebg},
+  xleftmargin=10pt,
+  xrightmargin=10pt,
+  aboveskip=8pt,
+  belowskip=8pt,
+  language=XML
+}
+
+% ============================================================
+%  BOITES TCOLORBOX
+% ============================================================
+\tcbuselibrary{skins, breakable, listings}
+
+\newtcolorbox{infobox}[1]{
+  colback=infobg, colframe=infoborder,
+  fonttitle=\bfseries\color{white},
+  coltitle=white, colbacktitle=infoborder,
+  title=#1, arc=4pt, boxrule=1pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{warnbox}[1]{
+  colback=warnbg, colframe=warnorange,
+  fonttitle=\bfseries,
+  coltitle=black, colbacktitle=warnorange,
+  title=#1, arc=4pt, boxrule=1pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{successbox}[1]{
+  colback=lightgreen, colframe=darkgreen,
+  fonttitle=\bfseries\color{white},
+  coltitle=white, colbacktitle=darkgreen,
+  title=#1, arc=4pt, boxrule=1pt,
+  left=6pt, right=6pt, top=4pt, bottom=4pt
+}
+
+\newtcolorbox{stepbox}[1]{
+  colback=lightblue, colframe=darkblue,
+  fonttitle=\bfseries\color{white},
+  coltitle=white, colbacktitle=darkblue,
+  title=#1, arc=4pt, boxrule=1.5pt,
+  left=8pt, right=8pt, top=6pt, bottom=6pt
+}
+
+% ============================================================
+%  EN-TETE / PIED DE PAGE
+% ============================================================
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{darkblue}{\textbf{TP1 — Apache Hadoop avec WSL Ubuntu}}}
+\fancyhead[R]{\textcolor{darkblue}{INPT 2026-2027}}
+\fancyfoot[C]{\textcolor{gray}{\thepage}}
+\renewcommand{\headrulewidth}{1.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{darkblue}\leaders\hrule height \headrulewidth\hfill}}
+
+% ============================================================
+%  TITRES
+% ============================================================
+\titleformat{\section}
+  {\Large\bfseries\color{darkblue}}
+  {\colorbox{darkblue}{\textcolor{white}{\thesection}}}{0.8em}{}
+  [\textcolor{darkblue}{\titlerule[1.5pt]}]
+
+\titleformat{\subsection}
+  {\large\bfseries\color{darkblue}}
+  {\thesubsection}{0.6em}{}
+
+\titleformat{\subsubsection}
+  {\normalsize\bfseries\color{darkgreen}}
+  {\thesubsubsection}{0.5em}{}
+
+% ============================================================
+%  DOCUMENT
+% ============================================================
+\begin{document}
+
+% ============================================================
+%  PAGE DE TITRE
+% ============================================================
+\begin{titlepage}
+  \centering
+  \vspace*{2cm}
+  {\Large\textbf{Institut National des Postes et Télécommunications}\\[0.3em]
+  \large Filière ICCN / INE2 — 2026-2027}\\[0.5em]
+  {\large Pr. Dounia ZAIDOUNI}
+
+  \vspace{2cm}
+  \textcolor{darkblue}{\rule{\linewidth}{2pt}}
+  \vspace{0.5cm}
+
+  {\Huge\bfseries\color{darkblue} TP 1 : Apache Hadoop}\\[0.5em]
+  {\LARGE\bfseries Guide complet}\\[0.3em]
+  {\Large\textit{sur Windows avec WSL2 Ubuntu}}
+
+  \vspace{0.5cm}
+  \textcolor{darkblue}{\rule{\linewidth}{2pt}}
+
+  \vspace{2cm}
+  \begin{tcolorbox}[colback=lightblue, colframe=darkblue, arc=6pt, width=0.85\linewidth]
+    \centering
+    \textbf{Objectifs du TP}\\[0.5em]
+    \begin{itemize}[leftmargin=1.5em, itemsep=2pt]
+      \item Installation de Docker via WSL2 Ubuntu
+      \item Configuration d'un cluster Hadoop (Namenode + Datanodes)
+      \item Manipulation du HDFS (14 commandes de base)
+      \item Exécution du WordCount MapReduce en Java
+      \item Cluster multi-datanodes (1 Namenode + 2 Datanodes)
+      \item Implémentation MapReduce \textit{Ratings Count} en Java
+      \item Implémentation MapReduce \textit{Ratings Count} en Python (mrjob)
+    \end{itemize}
+  \end{tcolorbox}
+
+  \vfill
+  {\large\today}
+\end{titlepage}
+
+\tableofcontents
+\newpage
+
+% ============================================================
+%  SECTION 0 : PRÉPARATION WSL2
+% ============================================================
+\section{Préparation de l'environnement WSL2 Ubuntu}
+
+\begin{infobox}{Prérequis}
+  Tu travailles sur \textbf{Windows} avec \textbf{WSL2 Ubuntu}. Toutes les commandes
+  suivantes sont à taper dans le terminal WSL Ubuntu, sauf indication contraire.
+\end{infobox}
+
+\subsection{Activer WSL2 et installer Ubuntu}
+
+Ouvre \textbf{PowerShell en administrateur} sur Windows et tape :
+
+\begin{lstlisting}[style=bash]
+# Activer WSL2 et installer Ubuntu
+wsl --install
+
+# Verifier la version WSL
+wsl --version
+
+# Lister les distributions disponibles
+wsl --list --verbose
+\end{lstlisting}
+
+\begin{warnbox}{Important}
+  Redémarre Windows après l'installation de WSL2 si c'est la première fois.
+  Ensuite, ouvre \textbf{Ubuntu} depuis le menu Démarrer et crée ton utilisateur Linux.
+\end{warnbox}
+
+\subsection{Mettre à jour Ubuntu}
+
+Dans le terminal \textbf{WSL Ubuntu} :
+
+\begin{lstlisting}[style=bash]
+sudo apt-get update && sudo apt-get upgrade -y
+\end{lstlisting}
+
+% ============================================================
+%  SECTION 1 : DOCKER
+% ============================================================
+\section{Installation de Docker sur WSL2 Ubuntu}
+
+\begin{warnbox}{Choix recommandé}
+  La méthode la plus simple avec WSL2 est d'installer \textbf{Docker Desktop for Windows}
+  et d'activer l'intégration WSL2. C'est l'option A ci-dessous.
+\end{warnbox}
+
+\subsection{Option A — Docker Desktop (recommandée)}
+
+\begin{enumerate}[leftmargin=2em, itemsep=4pt]
+  \item Télécharge Docker Desktop :
+    \url{https://www.docker.com/products/docker-desktop/}
+  \item Installe-le sur Windows (coche \textit{"Use WSL 2 instead of Hyper-V"})
+  \item Ouvre Docker Desktop $\rightarrow$ \textbf{Settings} $\rightarrow$ \textbf{Resources} $\rightarrow$ \textbf{WSL Integration}
+  \item Active l'intégration pour ta distro \textbf{Ubuntu}
+  \item Clique \textbf{Apply \& Restart}
+\end{enumerate}
+
+Vérifie dans WSL Ubuntu :
+\begin{lstlisting}[style=bash]
+docker --version
+docker compose version
+\end{lstlisting}
+
+\subsection{Option B — Docker natif dans WSL (sans Docker Desktop)}
+
+\begin{lstlisting}[style=bash]
+# Installer les dependances
+sudo apt-get update
+sudo apt-get install -y ca-certificates curl
+
+# Creer le dossier keyrings
+sudo install -m 0755 -d /etc/apt/keyrings
+
+# Ajouter la cle GPG de Docker
+sudo curl -fsSL https://download.docker.com/linux/ubuntu/gpg \
+  -o /etc/apt/keyrings/docker.asc
+sudo chmod a+r /etc/apt/keyrings/docker.asc
+
+# Ajouter le depot Docker
+source /etc/os-release
+echo "deb [arch=$(dpkg --print-architecture) \
+  signed-by=/etc/apt/keyrings/docker.asc] \
+  https://download.docker.com/linux/ubuntu \
+  ${VERSION_CODENAME} stable" | \
+  sudo tee /etc/apt/sources.list.d/docker.list > /dev/null
+
+# Installer Docker
+sudo apt-get update
+sudo apt-get install -y docker-ce docker-ce-cli containerd.io \
+  docker-buildx-plugin docker-compose-plugin
+
+# Demarrer Docker
+sudo service docker start
+
+# Ajouter ton user au groupe docker (evite sudo)
+sudo usermod -aG docker $USER
+\end{lstlisting}
+
+\begin{warnbox}{Après l'ajout au groupe}
+  Ferme et rouvre ton terminal WSL pour que le changement de groupe prenne effet.
+\end{warnbox}
+
+\begin{lstlisting}[style=bash]
+# Test de fonctionnement
+docker run --rm hello-world
+docker --version
+docker compose version
+\end{lstlisting}
+
+\begin{successbox}{Résultat attendu}
+  Tu dois voir : \texttt{Hello from Docker!} et les numéros de version. Docker est prêt.
+\end{successbox}
+
+% ============================================================
+%  SECTION 2 : TÉLÉCHARGEMENT
+% ============================================================
+\section{Téléchargement des fichiers du TP}
+
+\subsection{Cloner le dépôt GitLab}
+
+\begin{lstlisting}[style=bash]
+# Aller dans ton dossier home
+cd ~
+
+# Creer un dossier Documents
+mkdir -p ~/Documents
+
+# Methode 1 : git clone (recommande)
+cd ~/Documents
+git clone https://gitlab.com/dounia.zaidouni/hadoop.git hadoop-main
+
+# Methode 2 : telecharger et decompresser le ZIP
+# (si git n'est pas installe)
+sudo apt-get install -y git wget unzip
+wget -O hadoop-main.zip \
+  https://gitlab.com/dounia.zaidouni/hadoop/-/archive/main/hadoop-main.zip
+unzip hadoop-main.zip -d ~/Documents/
+mv ~/Documents/hadoop-main-main ~/Documents/hadoop-main
+\end{lstlisting}
+
+\subsection{Vérifier le contenu}
+
+\begin{lstlisting}[style=bash]
+cd ~/Documents/hadoop-main
+ls -la
+\end{lstlisting}
+
+\begin{infobox}{Contenu attendu}
+  Tu dois voir : \texttt{docker-compose.yml}, \texttt{docker-compose-multiNodes.yml},
+  \texttt{poeme.txt}, \texttt{ml-100k/}, \texttt{codeWordCount/}, \texttt{codeRatingsCount/}
+\end{infobox}
+
+% ============================================================
+%  SECTION 3 : CLUSTER 1 NAMENODE + 1 DATANODE
+% ============================================================
+\section{Cluster Hadoop — 1 Namenode + 1 Datanode}
+
+\subsection{Lancer les conteneurs}
+
+\begin{lstlisting}[style=bash]
+cd ~/Documents/hadoop-main
+
+# Lancer le cluster en arriere-plan
+docker-compose up -d
+
+# Attendre ~30 secondes puis verifier
+docker ps
+\end{lstlisting}
+
+\begin{successbox}{Résultat attendu}
+  Tu dois voir \textbf{2 conteneurs} en status \texttt{Up} : \texttt{namenode} et \texttt{datanode}.
+\end{successbox}
+
+\subsection{Vérifier l'interface web}
+
+Ouvre ton navigateur Windows et va sur :
+\begin{center}
+  \texttt{\Large\color{darkblue} http://localhost:9870}
+\end{center}
+
+Tu dois voir l'interface web du \textbf{Namenode Hadoop}.
+
+\subsection{Accéder au Namenode}
+
+\begin{lstlisting}[style=bash]
+docker exec -it namenode /bin/bash
+\end{lstlisting}
+
+\begin{infobox}{Note}
+  Ton prompt change en \texttt{root@container-id:/\$}. Tu es maintenant \textbf{à l'intérieur}
+  du conteneur Namenode. Ouvre un \textbf{2ème terminal WSL} pour les commandes hôte.
+\end{infobox}
+
+% ============================================================
+%  SECTION 4 : COMMANDES HDFS
+% ============================================================
+\section{Manipulation HDFS — 14 commandes de base}
+
+\begin{warnbox}{Organisation des terminaux}
+  \textbf{Terminal 1} : dans le conteneur namenode (après \texttt{docker exec -it namenode /bin/bash})\\
+  \textbf{Terminal 2} : dans WSL Ubuntu normal (hôte), pour les \texttt{docker cp}
+\end{warnbox}
+
+\subsection{Préparer les fichiers — Terminal 2 (hôte)}
+
+\begin{lstlisting}[style=bash]
+# Copier poeme.txt dans le conteneur namenode
+docker cp ~/Documents/hadoop-main/poeme.txt namenode:/
+
+# Copier le dossier ml-100k dans le conteneur namenode
+docker cp ~/Documents/hadoop-main/ml-100k namenode:/
+\end{lstlisting}
+
+\subsection{Commandes HDFS — Terminal 1 (dans le conteneur)}
+
+\subsubsection{1. Lister un répertoire}
+\begin{lstlisting}[style=bash]
+hdfs dfs -ls /
+\end{lstlisting}
+
+\subsubsection{2. Créer un répertoire dans HDFS}
+\begin{lstlisting}[style=bash]
+hdfs dfs -mkdir /ml-100k
+hdfs dfs -ls /
+\end{lstlisting}
+
+\subsubsection{3. Copier un fichier local vers HDFS (\texttt{-put})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -put poeme.txt /
+hdfs dfs -ls /
+\end{lstlisting}
+
+\subsubsection{4. Copier un fichier local vers HDFS (\texttt{-copyFromLocal})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -copyFromLocal /ml-100k/u.data /ml-100k/u.data
+hdfs dfs -ls /ml-100k/
+\end{lstlisting}
+
+\subsubsection{5. Afficher le contenu d'un fichier (\texttt{-cat})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -cat /ml-100k/u.data | head -n 20
+\end{lstlisting}
+
+\subsubsection{6. Afficher les dernières lignes (\texttt{-tail})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -tail /ml-100k/u.data
+\end{lstlisting}
+
+\subsubsection{7. Déplacer / Renommer (\texttt{-mv})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -mv /poeme.txt /test.txt
+hdfs dfs -ls /
+\end{lstlisting}
+
+\subsubsection{8. Télécharger un fichier HDFS vers le local (\texttt{-get})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -get /test.txt /
+ls /
+\end{lstlisting}
+
+\subsubsection{9. Supprimer un fichier (\texttt{-rm})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -rm /test.txt
+hdfs dfs -ls /
+\end{lstlisting}
+
+\subsubsection{10. Vérifier les permissions}
+\begin{lstlisting}[style=bash]
+hdfs dfs -ls /ml-100k/
+\end{lstlisting}
+
+\subsubsection{11. Modifier les permissions (\texttt{-chmod})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -chmod 777 /ml-100k/u.data
+hdfs dfs -chmod 755 /ml-100k/u.data
+hdfs dfs -ls /ml-100k/
+\end{lstlisting}
+
+\subsubsection{12. Afficher la taille des fichiers (\texttt{-du})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -du -h /ml-100k/
+\end{lstlisting}
+
+\subsubsection{13. Supprimer un répertoire (\texttt{-rm -r})}
+\begin{lstlisting}[style=bash]
+hdfs dfs -rm -r /ml-100k
+hdfs dfs -ls /
+\end{lstlisting}
+
+\subsubsection{14. Rapport disque (\texttt{dfsadmin -report})}
+\begin{lstlisting}[style=bash]
+hdfs dfsadmin -report
+\end{lstlisting}
+
+% ============================================================
+%  SECTION 5 : WORDCOUNT JAVA (1 DATANODE)
+% ============================================================
+\section{MapReduce WordCount en Java — 1 Datanode}
+
+\subsection{Préparer les fichiers — Terminal 2 (hôte)}
+
+\begin{lstlisting}[style=bash]
+docker cp ~/Documents/hadoop-main/poeme.txt namenode:/
+docker cp ~/Documents/hadoop-main/codeWordCount/ namenode:/
+\end{lstlisting}
+
+\subsection{Compiler et exécuter — Terminal 1 (dans le conteneur)}
+
+\begin{lstlisting}[style=bash]
+# Remettre poeme.txt dans HDFS
+hdfs dfs -put poeme.txt /
+hdfs dfs -ls /
+
+# Verifier l'etat du cluster
+hdfs dfsadmin -report
+
+# Aller dans le repertoire du code
+cd codeWordCount/
+
+# Compiler les classes Java
+javac -encoding UTF-8 -classpath $(hadoop classpath) WCount*.java
+
+# Organiser les .class dans le package
+mkdir -p org/hadoop/wordcount/
+mv *.class org/hadoop/wordcount/
+
+# Generer le fichier JAR
+jar -cvf wcount.jar . /codeWordCount/org/
+
+# Soumettre le job MapReduce
+hadoop jar wcount.jar org.hadoop.wordcount.WCount /poeme.txt /results
+
+# Verifier et afficher les resultats
+hdfs dfs -ls /
+hadoop fs -cat /results/part-r-00000
+\end{lstlisting}
+
+\begin{successbox}{Résultat attendu}
+  Tu dois voir la liste des mots avec leur nombre d'occurrences dans \texttt{/results/part-r-00000}.
+\end{successbox}
+
+% ============================================================
+%  SECTION 6 : CLUSTER MULTI-DATANODES
+% ============================================================
+\section{Cluster multi-datanodes — 1 Namenode + 2 Datanodes}
+
+\subsection{Nettoyer l'ancien cluster — Terminal 2 (hôte)}
+
+\begin{lstlisting}[style=bash]
+# Sortir du conteneur si necessaire
+exit
+
+# Arreter et supprimer tous les conteneurs
+docker-compose down
+docker stop $(docker ps -a -q)
+docker rm $(docker ps -a -q)
+
+# Supprimer les volumes HDFS (efface les donnees)
+docker volume rm $(docker volume ls -q)
+\end{lstlisting}
+
+\subsection{Lancer le nouveau cluster avec 2 Datanodes}
+
+\begin{lstlisting}[style=bash]
+cd ~/Documents/hadoop-main
+
+docker-compose -f docker-compose-multiNodes.yml up -d
+
+# Verifier : on doit voir namenode + datanode1 + datanode2
+docker ps
+\end{lstlisting}
+
+\begin{infobox}{Interface web}
+  Recharge \texttt{http://localhost:9870} — tu dois maintenant voir \textbf{2 DataNodes} actifs.
+\end{infobox}
+
+\subsection{Recopier les fichiers et relancer WordCount}
+
+\textbf{Terminal 2 (hôte)} :
+\begin{lstlisting}[style=bash]
+docker cp ~/Documents/hadoop-main/poeme.txt namenode:/
+docker cp ~/Documents/hadoop-main/codeWordCount/ namenode:/
+\end{lstlisting}
+
+\textbf{Terminal 1 (dans le conteneur)} :
+\begin{lstlisting}[style=bash]
+docker exec -it namenode /bin/bash
+
+hdfs dfs -put poeme.txt /
+hdfs dfs -ls /
+hdfs dfsadmin -report
+
+cd codeWordCount/
+javac -encoding UTF-8 -classpath $(hadoop classpath) WCount*.java
+mkdir -p org/hadoop/wordcount/
+mv *.class org/hadoop/wordcount/
+jar -cvf wcount.jar . /codeWordCount/org/
+
+# Attention : output = /results2 (different du precedent)
+hadoop jar wcount.jar org.hadoop.wordcount.WCount /poeme.txt /results2
+
+hdfs dfs -ls /
+hadoop fs -cat /results2/part-r-00000
+\end{lstlisting}
+
+% ============================================================
+%  SECTION 7 : RATINGSCOUNT JAVA
+% ============================================================
+\section{MapReduce Ratings Count en Java}
+
+\subsection{Description du problème}
+
+On veut compter combien de fois chaque note (1 à 5 étoiles) apparaît dans le dataset
+MovieLens \texttt{ml-100k/u.data}.\\[4pt]
+Le fichier \texttt{u.data} contient 100 000 lignes au format :
+\begin{center}
+  \texttt{userID \textbackslash t movieID \textbackslash t rating \textbackslash t timestamp}
+\end{center}
+
+\textbf{Logique MapReduce :}
+\begin{itemize}
+  \item \textbf{Mapper} : chaque ligne $\rightarrow$ émet \texttt{(rating, 1)}
+  \item \textbf{Reducer} : somme les 1 pour chaque rating
+\end{itemize}
+
+\subsection{Nettoyage et relance du cluster}
+
+\begin{lstlisting}[style=bash]
+docker stop $(docker ps -a -q)
+docker rm $(docker ps -a -q)
+docker volume rm $(docker volume ls -q)
+
+cd ~/Documents/hadoop-main
+docker-compose -f docker-compose-multiNodes.yml up -d
+docker ps
+\end{lstlisting}
+
+\subsection{Copier les fichiers — Terminal 2 (hôte)}
+
+\begin{lstlisting}[style=bash]
+docker cp ~/Documents/hadoop-main/codeRatingsCount namenode:/
+docker cp ~/Documents/hadoop-main/ml-100k namenode:/
+\end{lstlisting}
+
+\subsection{Compiler et exécuter — Terminal 1 (dans le conteneur)}
+
+\begin{lstlisting}[style=bash]
+docker exec -it namenode /bin/bash
+
+# Copier ml-100k dans le HDFS
+hdfs dfs -put ml-100k/ /
+hdfs dfs -ls /
+
+# Compiler
+cd codeRatingsCount/
+javac -encoding UTF-8 -classpath $(hadoop classpath) RatingsCount*.java
+
+# Organiser les .class
+mkdir -p com/hadoop/ratingscount/
+mv RatingsCount*.class com/hadoop/ratingscount/
+
+# Generer le JAR
+jar -cvf ratingscount.jar . /codeRatingsCount/com/
+
+# Soumettre le job
+hadoop jar ratingscount.jar \
+  com.hadoop.ratingscount.RatingsCountDriver \
+  /ml-100k/u.data /results3
+
+# Afficher les resultats
+hdfs dfs -ls /
+hadoop fs -cat /results3/part-r-00000
+\end{lstlisting}
+
+\begin{successbox}{Résultat attendu}
+  Tu dois voir quelque chose comme :\\[4pt]
+  \texttt{1 \quad 6110}\\
+  \texttt{2 \quad 11370}\\
+  \texttt{3 \quad 27145}\\
+  \texttt{4 \quad 34174}\\
+  \texttt{5 \quad 21201}
+\end{successbox}
+
+% ============================================================
+%  SECTION 8 : RATINGSCOUNT PYTHON
+% ============================================================
+\section{MapReduce Ratings Count en Python (mrjob)}
+
+\subsection{Installer les dépendances — dans le conteneur}
+
+\begin{lstlisting}[style=bash]
+# Mettre a jour les paquets
+sudo apt update
+
+# Installer pip
+sudo apt install -y python3-pip
+
+# Installer les modules necessaires
+sudo pip3 install --trusted-host pypi.python.org pathlib
+sudo pip3 install --trusted-host pypi.python.org mrjob==0.7.4
+sudo pip3 install --trusted-host pypi.python.org PyYAML==6.0.1
+\end{lstlisting}
+
+\subsection{Créer le fichier RatingsBreakdown.py}
+
+\begin{lstlisting}[style=bash]
+vim RatingsBreakdown.py
+\end{lstlisting}
+
+\begin{infobox}{Utilisation de vim}
+  \begin{itemize}[itemsep=2pt]
+    \item Appuie sur \texttt{i} pour entrer en mode \textit{insertion}
+    \item Colle le code ci-dessous
+    \item Appuie sur \texttt{Echap}
+    \item Tape \texttt{:wq} puis \texttt{Entrée} pour sauvegarder et quitter
+  \end{itemize}
+\end{infobox}
+
+\begin{lstlisting}[style=python]
+from mrjob.job import MRJob
+from mrjob.step import MRStep
+
+class RatingsBreakdown(MRJob):
+
+    def steps(self):
+        return [
+            MRStep(mapper=self.mapper_get_ratings,
+                   reducer=self.reducer_count_ratings)
+        ]
+
+    def mapper_get_ratings(self, _, line):
+        # Les colonnes sont separees par des tabulations
+        (userID, movieID, rating, timestamp) = line.split('\t')
+        yield rating, 1
+
+    def reducer_count_ratings(self, key, values):
+        yield key, sum(values)
+
+if __name__ == '__main__':
+    RatingsBreakdown.run()
+\end{lstlisting}
+
+\subsection{Exécution locale (sans Hadoop)}
+
+\begin{lstlisting}[style=bash]
+python3 RatingsBreakdown.py ml-100k/u.data
+\end{lstlisting}
+
+\subsection{Exécution distribuée via Hadoop Streaming}
+
+\subsubsection{Créer le fichier modules.zip}
+
+\begin{lstlisting}[style=bash]
+zip -r modules.zip \
+  /usr/local/lib/python3.10/dist-packages/mrjob \
+  /usr/lib/python3.10/distutils
+\end{lstlisting}
+
+\subsubsection{Vérifier que u.data est dans HDFS}
+
+\begin{lstlisting}[style=bash]
+hdfs dfs -put ml-100k /
+hdfs dfs -ls /
+\end{lstlisting}
+
+\subsubsection{Créer le fichier resource-types.xml}
+
+\begin{lstlisting}[style=bash]
+cd /opt/hadoop-3.2.4/etc/hadoop/
+vim resource-types.xml
+\end{lstlisting}
+
+Contenu du fichier \texttt{resource-types.xml} :
+
+\begin{lstlisting}[style=xml]
+<resource-types>
+  <resource-type>
+    <name>memory-mb</name>
+    <units>Mi</units>
+  </resource-type>
+  <resource-type>
+    <name>vcores</name>
+    <units></units>
+  </resource-type>
+</resource-types>
+\end{lstlisting}
+
+\subsubsection{Lancer le job en mode distribué}
+
+\begin{lstlisting}[style=bash]
+cd /
+
+python3 ./RatingsBreakdown.py -r hadoop \
+  --hadoop-streaming-jar \
+  /opt/hadoop-3.2.4/share/hadoop/tools/lib/hadoop-streaming-3.2.4.jar \
+  --py-files ./modules.zip \
+  hdfs:///ml-100k/u.data
+\end{lstlisting}
+
+\begin{successbox}{Résultat attendu}
+  Tu dois voir les mêmes résultats qu'en Java : le nombre d'apparitions de chaque note (1 à 5) dans le dataset MovieLens.
+\end{successbox}
+
+% ============================================================
+%  SECTION 9 : RESET / NETTOYAGE
+% ============================================================
+\section{Commandes de nettoyage et de réinitialisation}
+
+\begin{warnbox}{En cas de problème}
+  Si quelque chose ne fonctionne pas, utilise cette séquence complète pour tout réinitialiser.
+\end{warnbox}
+
+\begin{lstlisting}[style=bash]
+# Arreter et supprimer tous les conteneurs
+docker-compose down
+docker stop $(docker ps -a -q)
+docker rm $(docker ps -a -q)
+
+# Supprimer tous les volumes (efface le HDFS)
+docker volume rm $(docker volume ls -q)
+
+# Verifier qu'il ne reste rien
+docker ps -a
+docker volume ls
+
+# Relancer proprement
+cd ~/Documents/hadoop-main
+docker-compose up -d
+# ou pour 2 datanodes :
+docker-compose -f docker-compose-multiNodes.yml up -d
+\end{lstlisting}
+
+% ============================================================
+%  SECTION 10 : RÉCAPITULATIF
+% ============================================================
+\section{Récapitulatif des commandes essentielles}
+
+\begin{center}
+\renewcommand{\arraystretch}{1.4}
+\begin{tabular}{lp{8cm}}
+\toprule
+\textbf{Commande} & \textbf{Description} \\
+\midrule
+\texttt{docker-compose up -d} & Démarrer le cluster en arrière-plan \\
+\texttt{docker-compose down} & Arrêter le cluster \\
+\texttt{docker exec -it namenode /bin/bash} & Entrer dans le Namenode \\
+\texttt{docker cp <src> namenode:/<dst>} & Copier un fichier vers le conteneur \\
+\texttt{docker ps} & Lister les conteneurs actifs \\
+\texttt{docker volume rm \$(docker volume ls -q)} & Supprimer tous les volumes HDFS \\
+\midrule
+\texttt{hdfs dfs -ls /} & Lister la racine HDFS \\
+\texttt{hdfs dfs -mkdir /dossier} & Créer un répertoire HDFS \\
+\texttt{hdfs dfs -put fichier /} & Uploader vers HDFS \\
+\texttt{hdfs dfs -cat /fichier} & Afficher un fichier HDFS \\
+\texttt{hdfs dfs -rm /fichier} & Supprimer un fichier HDFS \\
+\texttt{hdfs dfs -rm -r /dossier} & Supprimer un dossier HDFS \\
+\texttt{hdfs dfsadmin -report} & Rapport sur le cluster \\
+\midrule
+\texttt{hadoop jar job.jar Classe /in /out} & Lancer un job MapReduce \\
+\texttt{hadoop fs -cat /out/part-r-00000} & Afficher les résultats \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+% ============================================================
+%  FIN
+% ============================================================
+\vspace{1cm}
+\begin{center}
+  \textcolor{darkblue}{\rule{0.6\linewidth}{1pt}}\\[0.5em]
+  {\large\bfseries\color{darkblue} Bon courage ! 🚀}\\[0.3em]
+  {\small\color{gray} TP1 — Hadoop avec WSL2 Ubuntu — INPT 2026-2027}\\
+  \textcolor{darkblue}{\rule{0.6\linewidth}{1pt}}
+\end{center}
+
+\end{document}
